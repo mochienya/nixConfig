@@ -38,7 +38,7 @@
       "https://hyprland.cachix.org"
       "https://nix-community.cachix.org"
       "https://cache.nixos-cuda.org"
-      # "https://attic.xuyh0120.win/lantian"
+      "https://attic.xuyh0120.win/lantian"
     ];
     extra-trusted-public-keys = [
       "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="

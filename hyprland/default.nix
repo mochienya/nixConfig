@@ -41,10 +41,5 @@ args@{ pkgs, ... }:
 
   programs.dms-shell = {
     enable = true;
-    enableVPN = false;
-    enableSystemMonitoring = false;
-    enableDynamicTheming = false;
-    enableCalendarEvents = false;
-    enableAudioWavelength = false;
   };
 }
