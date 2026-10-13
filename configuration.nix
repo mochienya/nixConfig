@@ -74,27 +74,21 @@ args@{ pkgs, ... }:
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="046d", ATTR{idProduct}=="c0a0", ATTR{power/wakeup}="disabled"
   '';
 
-  environment.systemPackages = with args.pkgs; [
-    git
-    ffmpeg-full
-    args.master.yt-dlp
-    qbittorrent
-    signal-desktop
-    rar
-    wl-clipboard
-
-    # tmp for no internert wawa
-  ] ++ (with args.master; [
-    zig_0_16
-    zls_0_16
-  ]) ++ (with args.master.beam28Packages; [
-    elixir_1_20
-    elixir-ls
-    expert
-    erlang
-    hex
-    ex_doc
-  ]);
+  environment.systemPackages =
+    with args.pkgs;
+    [
+      git
+      ffmpeg-full
+      args.master.yt-dlp
+      qbittorrent
+      signal-desktop
+      rar
+      wl-clipboard
+      pciutils
+      usbutils
+      python314Packages.python
+      # tmp for no internert wawa
+    ];
 
   system.stateVersion = "25.05";
 }

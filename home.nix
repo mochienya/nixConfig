@@ -22,6 +22,8 @@ args@{ pkgs, ... }:
     ayugram-desktop
     nh
     gimp3
+    hyprpwcenter
+    easyeffects
     mumble
     args.inputs.zen-browser.packages."${args.pkgs.stdenv.hostPlatform.system}".twilight
     (
