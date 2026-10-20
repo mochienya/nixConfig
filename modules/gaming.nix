@@ -52,14 +52,15 @@ args@{ pkgs, ... }:
 
   services.flatpak = {
     enable = true;
+    update.onActivation = true;
+    uninstallUnmanaged = true;
     packages = [
       {
         appId = "org.vinegarhq.Sober";
         origin = "flathub";
       }
     ];
-    update.onActivation = true;
-    uninstallUnmanaged = true;
+    overrides."org.vinegarhq.Sober".Context.shared = [ "ipc" ];
   };
   environment.systemPackages = with args.pkgs; [
     (lutris.override {
