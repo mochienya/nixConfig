@@ -33,6 +33,8 @@ hl.config {
 
   input = {
     kb_layout = "us";
+    kb_model = "pc105";
+    kb_options = "compose:ralt";
     repeat_delay = 400;
 
     follow_mouse = 2;

@@ -32,8 +32,20 @@ args@{ pkgs, ... }:
     '';
   };
 
-  # fixes unicode support
-  home-manager.users.mochie.home.file.".XCompose".source = "${args.pkgs.keyd}/share/keyd/keyd.compose";
+  home-manager.users.mochie = hmArgs@{ pkgs, ... }: {
+    home.sessionVariables.XCOMPOSEFILE = "${hmArgs.config.home.homeDirectory}/.XCompose";   
+    home.file.".XCompose".text = ''
+      include "%L"
+
+      <Multi_key> <a> <e> : "æ"
+      <Multi_key> <A> <E> : "Æ"
+      <Multi_key> <o> <e> : "ø"
+      <Multi_key> <O> <E> : "Ø"
+      <Multi_key> <a> <a> : "å"
+      <Multi_key> <A> <A> : "Å"
+    '';
+  };
+
   services.keyd = {
     enable = true;
     keyboards.default = {
@@ -43,23 +55,9 @@ args@{ pkgs, ... }:
         "-046d:40b8"
         "-046d:c0a0"
       ];
-      settings = {
-        main = {
-          capslock = "escape";
-          escape = "capslock";
-          "102nd" = "oneshot(norwegian)";
-        };
-        norwegian = {
-          a = "å";
-          e = "æ";
-          o = "ø";
-        };
-        "norwegian+shift" = {
-          a = "Å";
-          e = "Æ";
-          o = "Ø";
-        };
-        "meta+shift".f23 = args.lib.optionalString (args.host == "lapmochie") "macro(You're space absolutely space correct!)";
+      settings.main = {
+        capslock = "escape";
+        escape = "capslock";
       };
     };
   };
