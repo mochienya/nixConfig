@@ -2,7 +2,7 @@ args@{ pkgs, ... }:
 
 {
   home.packages = with args.pkgs; [
-    ((args.pkgs.emacsPackagesFor emacs-git-pgtk).emacsWithPackages (epkgs: with epkgs; [vterm]))
+    ((args.pkgs.emacsPackagesFor emacs-git).emacsWithPackages (epkgs: with epkgs; [vterm]))
     coreutils-full
     emacs-lsp-booster
     clang
