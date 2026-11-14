@@ -27,6 +27,8 @@ args@{ pkgs, ... }:
 
       vo = "gpu-next";
       gpu-api = "vulkan";
+      # stops mpv freezing when windows loses focus
+      vulkan-swap-mode = "mailbox";
     };
     bindings = {
       "]" = "add speed 0.25";
@@ -94,7 +96,6 @@ args@{ pkgs, ... }:
       );
     scriptOpts = {
       modernz = {
-        deadzonesize = "0.0";
         title = "\${filename} | \${media-title}";
         cache_info = "yes";
         window_controls = "no";
@@ -106,6 +107,7 @@ args@{ pkgs, ... }:
         download_button = "no";
         loop_button = "no";
         zoom_in_max = 8;
+        osd_margins = "yes";
 
         seekbarfg_color = "#4270ff";
         seek_handle_color = "#294fdc";
