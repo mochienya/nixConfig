@@ -2,6 +2,9 @@ package.path = package.path .. ";/home/mochie/.config/hypr-host/?.lua"
 require "host"
 require "appearance"
 require "binds"
+require "dms.binds"
+require "dms.binds-user"
+
 local utils <const> = require "utils"
 
 utils.env_table {
