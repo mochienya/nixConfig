@@ -4,6 +4,7 @@ args@{ pkgs, ... }:
   imports = [
     ./home-manager/iosevka-config.nix
     ./modules/nix.nix
+    ./modules/i18n.nix
     ./hyprland
   ];
 

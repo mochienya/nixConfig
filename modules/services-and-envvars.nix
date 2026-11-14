@@ -32,20 +32,6 @@ args@{ pkgs, ... }:
     '';
   };
 
-  home-manager.users.mochie = hmArgs@{ pkgs, ... }: {
-    home.sessionVariables.XCOMPOSEFILE = "${hmArgs.config.home.homeDirectory}/.XCompose";   
-    home.file.".XCompose".text = ''
-      include "%L"
-
-      <Multi_key> <a> <e> : "æ"
-      <Multi_key> <A> <E> : "Æ"
-      <Multi_key> <o> <e> : "ø"
-      <Multi_key> <O> <E> : "Ø"
-      <Multi_key> <a> <a> : "å"
-      <Multi_key> <A> <A> : "Å"
-    '';
-  };
-
   services.keyd = {
     enable = true;
     keyboards.default = {
