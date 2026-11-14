@@ -7,9 +7,8 @@ args@{ pkgs, ... }:
     in
     {
       auto-optimise-store = false;
-      trusted-users = [ "mochie" ];
-      substituters = flakeConfAttrs.extra-substituters;
-      trusted-public-keys = flakeConfAttrs.extra-trusted-public-keys;
+      trusted-users = [ "mochie" "root" ];
+      inherit (flakeConfAttrs) extra-substituters extra-trusted-public-keys;
 
       experimental-features = [
         "nix-command"

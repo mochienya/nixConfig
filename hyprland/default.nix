@@ -39,7 +39,7 @@ args@{ pkgs, ... }:
 
   services.displayManager.ly.enable = true;
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
   };
 }
