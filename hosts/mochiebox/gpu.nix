@@ -2,7 +2,10 @@ args@{ pkgs, ...}:
 
 {
   # not too fond of green gpu
-  hardware.graphics.enable = true;
+  hardware.graphics = {
+    enable = true;
+    package = args.inputs.hyprland.inputs.nixpkgs.legacyPackages.${args.pkgs.stdenv.hostPlatform.system}.mesa;
+  };
   services.xserver.videoDrivers = [
     "nvidia"
     "modesetting"

@@ -84,7 +84,6 @@
             ./modules/services-and-envvars.nix
             ./modules/gaming.nix
             inputs.nix-flatpak.nixosModules.nix-flatpak
-            inputs.hyprland.nixosModules.default
             inputs.home-manager.nixosModules.home-manager
             inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
             {

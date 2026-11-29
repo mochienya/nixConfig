@@ -4,6 +4,7 @@ args@{ pkgs, ... }:
   # igpu improvement(?)
   hardware.graphics = {
     enable = true;
+    package = args.inputs.hyprland.inputs.nixpkgs.legacyPackages.${args.pkgs.stdenv.hostPlatform.system}.mesa;
     extraPackages = with args.pkgs; [
       intel-media-driver
       intel-compute-runtime

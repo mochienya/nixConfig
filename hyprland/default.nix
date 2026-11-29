@@ -10,6 +10,8 @@ args@{ pkgs, ... }:
 
   programs.hyprland = {
     enable = true;
+    package = args.inputs.hyprland.packages.${args.pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage = args.inputs.hyprland.packages.${args.pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   };
 
   xdg.portal = {
