@@ -29,6 +29,8 @@ args@{ pkgs, ... }:
       gpu-api = "vulkan";
       # stops mpv freezing when windows loses focus
       vulkan-swap-mode = "mailbox";
+      # stops black screen on fullscreen (HDR doesn't seem to do much anyway and also gpu doesn't like it)
+      target-colorspace-hint = false;
     };
     bindings = {
       "]" = "add speed 0.25";
