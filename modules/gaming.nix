@@ -7,6 +7,7 @@ args@{ pkgs, ... }:
 
   programs.steam = {
     enable = true;
+    protontricks.enable = true;
     extraCompatPackages = with args.pkgs; [
       proton-ge-bin
     ];
